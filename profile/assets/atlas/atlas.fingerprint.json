@@ -2484,7 +2484,7 @@
       "w": 600,
       "h": 336,
       "stroke": "#0c1226",
-      "text": "sandbox · agentsandbox · batch",
+      "text": "sandbox · agentsandbox",
       "note": "15s while Running · TTL-collected"
     },
     {
@@ -2578,21 +2578,8 @@
     },
     {
       "type": "node",
-      "id": "batch",
-      "x": 316,
-      "y": 208,
-      "w": 252,
-      "h": 96,
-      "stroke": "#8b5cf6",
-      "text": "BatchJob",
-      "sub": "agents.",
-      "accent": false,
-      "step": null
-    },
-    {
-      "type": "node",
       "id": "budget",
-      "x": 600,
+      "x": 316,
       "y": 208,
       "w": 252,
       "h": 96,
@@ -2605,7 +2592,7 @@
     {
       "type": "node",
       "id": "eval",
-      "x": 884,
+      "x": 600,
       "y": 208,
       "w": 252,
       "h": 96,
@@ -2618,7 +2605,7 @@
     {
       "type": "node",
       "id": "slo",
-      "x": 1168,
+      "x": 884,
       "y": 208,
       "w": 252,
       "h": 96,
@@ -2942,21 +2929,8 @@
     },
     {
       "type": "node",
-      "id": "batchjob",
-      "x": 1012,
-      "y": 1472,
-      "w": 252,
-      "h": 96,
-      "stroke": "#f59e0b",
-      "text": "AWS Batch submission",
-      "sub": "off-cluster compute",
-      "accent": false,
-      "step": null
-    },
-    {
-      "type": "node",
       "id": "ttl",
-      "x": 1296,
+      "x": 1012,
       "y": 1472,
       "w": 252,
       "h": 96,

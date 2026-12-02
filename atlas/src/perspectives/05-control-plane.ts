@@ -1,7 +1,7 @@
 import { SEMANTIC, type Perspective } from "../model.ts";
 
 /**
- * Ten CRDs, nine reconcilers, one binary.
+ * Nine CRDs, nine reconcilers, one binary.
  *
  * Structured so that **a zone is a reconciler and its contents are what that
  * reconciler emits**. The previous shape — three lanes of CRs, reconcilers and
@@ -31,7 +31,6 @@ export const controlPlane: Perspective = {
           { id: "fleet", label: "AgentFleet", sub: "agents.", color: SEMANTIC.platform },
           { id: "sandbox", label: "AgentSandbox", sub: "agents.", color: SEMANTIC.platform },
           { id: "pool", label: "SandboxPool", sub: "agents.", color: SEMANTIC.platform },
-          { id: "batch", label: "BatchJob", sub: "agents.", color: SEMANTIC.platform },
           { id: "budget", label: "BudgetPolicy", sub: "governance.", color: SEMANTIC.aws },
           { id: "eval", label: "EvalSuite", sub: "governance.", color: SEMANTIC.telemetry },
           { id: "slo", label: "SLOPolicy", sub: "governance.", color: SEMANTIC.telemetry },
@@ -101,14 +100,13 @@ export const controlPlane: Perspective = {
       },
       {
         id: "r-sandbox",
-        title: "sandbox · agentsandbox · batch",
+        title: "sandbox · agentsandbox",
         note: "15s while Running · TTL-collected",
         color: SEMANTIC.note,
         cols: 2,
         nodes: [
           { id: "worker", label: "pool worker Deployment", sub: "+ metrics bridge", color: SEMANTIC.tenant },
           { id: "session", label: "single-use session Pod", sub: "hardened · default-deny", color: SEMANTIC.security },
-          { id: "batchjob", label: "AWS Batch submission", sub: "off-cluster compute", color: SEMANTIC.aws },
           { id: "ttl", label: "TTL garbage collection", sub: "no pod outlives its session", color: SEMANTIC.security },
         ],
       },

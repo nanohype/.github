@@ -126,9 +126,9 @@ Generated from the repos themselves — components from <code>git ls-files</code
 </details>
 
 <details>
-<summary><b>5 · Control plane</b>&nbsp;&nbsp;<sub>ten CRDs, nine reconcilers, one binary — each zone is a reconciler, and what sits in it is what that reconciler keeps true</sub></summary>
+<summary><b>5 · Control plane</b>&nbsp;&nbsp;<sub>nine CRDs, nine reconcilers, one binary — each zone is a reconciler, and what sits in it is what that reconciler keeps true</sub></summary>
 <br />
-<img alt="Control plane — ten CRDs, nine reconcilers, one binary" src="https://raw.githubusercontent.com/nanohype/.github/main/profile/assets/atlas/05-control-plane-light.svg" width="920">
+<img alt="Control plane — nine CRDs, nine reconcilers, one binary" src="https://raw.githubusercontent.com/nanohype/.github/main/profile/assets/atlas/05-control-plane-light.svg" width="920">
 </details>
 
 <details>
