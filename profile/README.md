@@ -1,12 +1,13 @@
 <div align="center">
 
-<img alt="nanohype — agent factory. A production agent platform, deployed on your AWS." src="https://raw.githubusercontent.com/nanohype/.github/main/profile/assets/hero.svg" width="840">
+<img alt="nanohype — agent factory. An agent platform for AWS, released under Apache-2.0." src="https://raw.githubusercontent.com/nanohype/.github/main/profile/assets/hero.svg" width="840">
 
 <p>
-  <b>A production agent platform, deployed on your AWS.</b><br />
-  The Kubernetes-native substrate, the guardrails, and a first production app — stood up on your
-  account and explained end to end, not handed over as a repo to reverse-engineer.<br />
-  Or run the whole factory yourself; it's all open source.
+  <b>An agent platform for AWS, released under Apache-2.0.</b><br />
+  A multi-account landing zone, EKS with a GitOps addon catalog, and a Kubernetes operator that
+  fences each tenant. It began as an AWS infrastructure startup and is released as open source.<br />
+  Install it with <a href="https://github.com/rackctl/rackctl"><b>rackctl</b></a>, or start from the
+  <a href="https://github.com/nanohype/nanohype/blob/main/docs/platform-reference.md"><b>Platform Reference</b></a>.
 </p>
 
 <p>
@@ -41,7 +42,7 @@
   </tr>
   <tr>
     <td valign="top"><a href="https://github.com/nanohype/eks-agent-platform"><b>eks-agent-platform</b></a></td>
-    <td>k8s-native control plane: the operator + CRDs that fence each Platform tenant — per-tenant IAM/KMS/S3, an Envoy AI Gateway egress path, KEDA autoscaling, a budget kill-switch, and an Argo eval pipeline on EKS + Bedrock.</td>
+    <td>k8s-native control plane: the operator + CRDs that fence each Platform tenant — an IAM role scoped to the tenant's KMS key and S3 prefix, an Envoy AI Gateway egress path, KEDA autoscaling, a budget kill-switch, and an Argo eval pipeline on EKS + Bedrock.</td>
   </tr>
   <tr>
     <td valign="top"><a href="https://github.com/nanohype/eks-gitops"><b>eks-gitops</b></a></td>
@@ -52,7 +53,7 @@
     <td>Local kind cluster preloaded with the eks-gitops catalog — develop locally, deploy to EKS unchanged.</td>
   </tr>
 
-  <tr><td colspan="2"><sub><b>WHAT IT'S SHIPPED&nbsp;·&nbsp;live Platform tenants</b></sub></td></tr>
+  <tr><td colspan="2"><sub><b>REFERENCE TENANTS&nbsp;·&nbsp;apps built as Platform tenants</b></sub></td></tr>
   <tr>
     <td valign="top"><a href="https://github.com/nanohype/competitive-intelligence"><b>competitive-intelligence</b></a></td>
     <td>Competitor-site change radar — crawls, semantic-diffs each page, alerts Slack on meaningful change. Durable pgvector.</td>
@@ -125,9 +126,9 @@ Generated from the repos themselves — components from <code>git ls-files</code
 </details>
 
 <details>
-<summary><b>5 · Control plane</b>&nbsp;&nbsp;<sub>ten CRDs, nine reconcilers, one binary — each zone is a reconciler, and what sits in it is what that reconciler keeps true</sub></summary>
+<summary><b>5 · Control plane</b>&nbsp;&nbsp;<sub>nine CRDs, nine reconcilers, one binary — each zone is a reconciler, and what sits in it is what that reconciler keeps true</sub></summary>
 <br />
-<img alt="Control plane — ten CRDs, nine reconcilers, one binary" src="https://raw.githubusercontent.com/nanohype/.github/main/profile/assets/atlas/05-control-plane-light.svg" width="920">
+<img alt="Control plane — nine CRDs, nine reconcilers, one binary" src="https://raw.githubusercontent.com/nanohype/.github/main/profile/assets/atlas/05-control-plane-light.svg" width="920">
 </details>
 
 <details>
@@ -167,5 +168,10 @@ Generated from the repos themselves — components from <code>git ls-files</code
 </div>
 
 <div align="center">
-  <sub>Deploy it on your AWS&nbsp;→&nbsp;<a href="https://nanohype.dev"><b>nanohype.dev</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;Run it yourself&nbsp;→&nbsp;<a href="https://github.com/nanohype/nanohype/blob/main/docs/platform-reference.md"><b>Platform Reference</b></a>&nbsp;·&nbsp;<a href="https://github.com/nanohype/.github/blob/main/profile/ROADMAP.md">Roadmap</a></sub>
+  <sub>Built by Brandon Stokes (<a href="https://github.com/stxkxs">@stxkxs</a>), Apache-2.0.
+  Contact: <a href="https://stxkxs.dev"><b>stxkxs.dev</b></a></sub>
+</div>
+
+<div align="center">
+  <sub>Install it&nbsp;→&nbsp;<a href="https://github.com/rackctl/rackctl"><b>rackctl</b></a>&nbsp;&nbsp;·&nbsp;&nbsp;Run it yourself&nbsp;→&nbsp;<a href="https://github.com/nanohype/nanohype/blob/main/docs/platform-reference.md"><b>Platform Reference</b></a>&nbsp;·&nbsp;<a href="https://nanohype.dev">nanohype.dev</a>&nbsp;·&nbsp;<a href="https://github.com/nanohype/.github/blob/main/profile/ROADMAP.md">Roadmap</a></sub>
 </div>

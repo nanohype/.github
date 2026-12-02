@@ -2484,7 +2484,7 @@
       "w": 600,
       "h": 336,
       "stroke": "#0c1226",
-      "text": "sandbox · agentsandbox · batch",
+      "text": "sandbox · agentsandbox",
       "note": "15s while Running · TTL-collected"
     },
     {
@@ -2578,21 +2578,8 @@
     },
     {
       "type": "node",
-      "id": "batch",
-      "x": 316,
-      "y": 208,
-      "w": 252,
-      "h": 96,
-      "stroke": "#8b5cf6",
-      "text": "BatchJob",
-      "sub": "agents.",
-      "accent": false,
-      "step": null
-    },
-    {
-      "type": "node",
       "id": "budget",
-      "x": 600,
+      "x": 316,
       "y": 208,
       "w": 252,
       "h": 96,
@@ -2605,7 +2592,7 @@
     {
       "type": "node",
       "id": "eval",
-      "x": 884,
+      "x": 600,
       "y": 208,
       "w": 252,
       "h": 96,
@@ -2618,7 +2605,7 @@
     {
       "type": "node",
       "id": "slo",
-      "x": 1168,
+      "x": 884,
       "y": 208,
       "w": 252,
       "h": 96,
@@ -2701,8 +2688,8 @@
       "w": 252,
       "h": 96,
       "stroke": "#ef4444",
-      "text": "KMS grant",
-      "sub": "context: PlatformId",
+      "text": "tenant-key-access",
+      "sub": "own KMS key · ARN via SSM",
       "accent": false,
       "step": null
     },
@@ -2942,21 +2929,8 @@
     },
     {
       "type": "node",
-      "id": "batchjob",
-      "x": 1012,
-      "y": 1472,
-      "w": 252,
-      "h": 96,
-      "stroke": "#f59e0b",
-      "text": "AWS Batch submission",
-      "sub": "off-cluster compute",
-      "accent": false,
-      "step": null
-    },
-    {
-      "type": "node",
       "id": "ttl",
-      "x": 1296,
+      "x": 1012,
       "y": 1472,
       "w": 252,
       "h": 96,
@@ -3040,9 +3014,9 @@
       "x": 2064,
       "y": 1264,
       "w": 312,
-      "h": 164,
+      "h": 180,
       "title": "Fast state here, slow state in OpenTofu",
-      "body": "Per-tenant IAM, KMS grants and model access reconcile through the AWS SDK because a Platform apply must not wait on a Terragrunt run. Buckets, keys, endpoints and the event bus stay in landing-zone."
+      "body": "Tenant roles and their model-access, tenant-key and S3-prefix policies reconcile through the AWS SDK because a Platform apply must not wait on a Terragrunt run. Buckets, keys, endpoints and the event bus stay in landing-zone."
     }
   ],
   "request-path": [
@@ -3685,8 +3659,8 @@
       "w": 252,
       "h": 96,
       "stroke": "#ef4444",
-      "text": "cmk-data grant",
-      "sub": "EncryptionContext PlatformId",
+      "text": "cmk-data via S3 only",
+      "sub": "kms:ViaService condition",
       "accent": false,
       "step": null
     },
