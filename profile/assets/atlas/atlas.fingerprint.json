@@ -2701,8 +2701,8 @@
       "w": 252,
       "h": 96,
       "stroke": "#ef4444",
-      "text": "KMS grant",
-      "sub": "context: PlatformId",
+      "text": "tenant-key-access",
+      "sub": "own KMS key · ARN via SSM",
       "accent": false,
       "step": null
     },
@@ -3040,9 +3040,9 @@
       "x": 2064,
       "y": 1264,
       "w": 312,
-      "h": 164,
+      "h": 180,
       "title": "Fast state here, slow state in OpenTofu",
-      "body": "Per-tenant IAM, KMS grants and model access reconcile through the AWS SDK because a Platform apply must not wait on a Terragrunt run. Buckets, keys, endpoints and the event bus stay in landing-zone."
+      "body": "Tenant roles and their model-access, tenant-key and S3-prefix policies reconcile through the AWS SDK because a Platform apply must not wait on a Terragrunt run. Buckets, keys, endpoints and the event bus stay in landing-zone."
     }
   ],
   "request-path": [
@@ -3685,8 +3685,8 @@
       "w": 252,
       "h": 96,
       "stroke": "#ef4444",
-      "text": "cmk-data grant",
-      "sub": "EncryptionContext PlatformId",
+      "text": "cmk-data via S3 only",
+      "sub": "kms:ViaService condition",
       "accent": false,
       "step": null
     },

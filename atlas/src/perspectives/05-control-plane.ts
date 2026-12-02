@@ -51,7 +51,7 @@ export const controlPlane: Perspective = {
           { id: "netpol", label: "default-deny egress", sub: "+ Cilium rules", color: SEMANTIC.security },
           { id: "appproj", label: "AppProject", sub: "ArgoCD blast radius", color: SEMANTIC.gitops },
           { id: "role", label: "tenant IAM role", sub: "<env>-<platform>-tenant", color: SEMANTIC.security, accent: true },
-          { id: "grant", label: "KMS grant", sub: "context: PlatformId", color: SEMANTIC.security },
+          { id: "grant", label: "tenant-key-access", sub: "own KMS key · ARN via SSM", color: SEMANTIC.security },
           { id: "s3pol", label: "S3 bucket policy", sub: "s3:prefix condition", color: SEMANTIC.security },
           { id: "modelpol", label: "Bedrock model access", sub: "from allowedModels", color: SEMANTIC.model },
         ],
@@ -143,7 +143,7 @@ export const controlPlane: Perspective = {
     {
       lane: 2,
       title: "Fast state here, slow state in OpenTofu",
-      body: "Per-tenant IAM, KMS grants and model access reconcile through the AWS SDK because a Platform apply must not wait on a Terragrunt run. Buckets, keys, endpoints and the event bus stay in landing-zone.",
+      body: "Tenant roles and their model-access, tenant-key and S3-prefix policies reconcile through the AWS SDK because a Platform apply must not wait on a Terragrunt run. Buckets, keys, endpoints and the event bus stay in landing-zone.",
       color: SEMANTIC.aws,
     },
   ],

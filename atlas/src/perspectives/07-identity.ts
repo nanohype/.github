@@ -1,9 +1,10 @@
 import { SEMANTIC, type Perspective } from "../model.ts";
 
 /**
- * Identity and isolation. Two CMKs per cluster, isolated by grant rather than
- * by key — tenant A's role cannot decrypt tenant B's objects because B's data
- * is encrypted under an EncryptionContext A was never granted.
+ * Identity and isolation. Two CMKs per cluster. A tenant role uses cmk-data
+ * only through S3 (a kms:ViaService condition in the agent-iam baseline), so
+ * the operator's per-prefix bucket policy is what keeps tenant A out of
+ * tenant B's objects.
  */
 export const identity: Perspective = {
   id: "identity",
@@ -32,7 +33,7 @@ export const identity: Perspective = {
         color: SEMANTIC.aws,
         cols: 2,
         nodes: [
-          { id: "kmsdata", label: "cmk-data grant", sub: "EncryptionContext PlatformId", color: SEMANTIC.security },
+          { id: "kmsdata", label: "cmk-data via S3 only", sub: "kms:ViaService condition", color: SEMANTIC.security },
           { id: "s3", label: "S3 prefix", sub: "s3:prefix condition", color: SEMANTIC.aws },
           { id: "stores", label: "declared datastores", sub: "<env>-<platform>-<store>", color: SEMANTIC.tenant },
           { id: "secret", label: "master secret ARN", sub: "exact, read from SSM", color: SEMANTIC.security },
