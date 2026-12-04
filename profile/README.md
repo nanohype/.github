@@ -168,7 +168,7 @@ Generated from the repos themselves — components from <code>git ls-files</code
 </div>
 
 <div align="center">
-  <sub>Built by Brandon Stokes (<a href="https://github.com/stxkxs">@stxkxs</a>), Apache-2.0.
+  <sub>Built by <a href="https://github.com/stxkxs">@stxkxs</a>, Apache-2.0.
   Contact: <a href="https://stxkxs.dev"><b>stxkxs.dev</b></a></sub>
 </div>
 
