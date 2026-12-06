@@ -57,6 +57,13 @@
       "rangeStrategy": "bump"
     },
     {
+      "description": "No major updates to npm overrides entries. An override applies its version under every package that depends on it, whatever range that package declares, so a major here installs a version none of its consumers asked for, in code their own tests rarely exercise. A transitive major arrives when the consumers release one; raising an override past a major is a decision about every consumer, made by hand in package.json.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["overrides"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "Group AWS SDK v2 (go) — they release together",
       "matchManagers": ["gomod"],
       "groupName": "aws-sdk-go-v2",
