@@ -141,6 +141,13 @@
       "schedule": ["before 6am on monday"]
     },
     {
+      "description": "Group the Go toolchain with the golang builder image. go.mod's go and toolchain directives (golang-version datasource) and a Dockerfile's FROM golang (docker datasource) name the same compiler, and a repo whose go.mod asks for a newer Go than its builder image ships fails the image build while every go test passes. Moved separately, one PR raises the directive and the other the image, and neither is green alone. Placed after the docker-base rule so its groupName wins for golang; it keeps that rule's Monday schedule so both halves are proposed in the same window. A security fix still arrives on its own: vulnerabilityAlerts ungroups it, and the builder image has to follow by hand in the same PR.",
+      "matchDatasources": ["golang-version", "docker"],
+      "matchPackageNames": ["go", "golang", "library/golang", "docker.io/library/golang"],
+      "groupName": "go-toolchain",
+      "schedule": ["before 6am on monday"]
+    },
+    {
       "description": "OpenTofu provider versions",
       "matchManagers": ["terraform"],
       "groupName": "terraform-providers",
